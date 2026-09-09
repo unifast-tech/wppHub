@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Download, FileText, Image as ImageIcon, LogOut, MessageCircle, Mic, Paperclip, Send, Settings as SettingsIcon, X } from 'lucide-react'
 import AuthScreen from '../../../auth-ui/AuthScreen'
 import { httpFetch } from '../../../http'
@@ -31,6 +31,24 @@ function formatTime(value) {
   if (!value) return ''
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' }).format(date)
+}
+
+function formatDateLabel(value) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return 'Data não informada'
+
+  const today = new Date()
+  const yesterday = new Date(today)
+  yesterday.setDate(today.getDate() - 1)
+
+  if (date.toDateString() === today.toDateString()) return 'Hoje'
+  if (date.toDateString() === yesterday.toDateString()) return 'Ontem'
+
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  }).format(date)
 }
 
 function messageFallback(message) {
@@ -233,14 +251,23 @@ function MessageList({ conversation, channel }) {
 
   return <div className="messages bitrix-messages" ref={messagesRef}>
     {!conversation.messages.length && <div className="empty-state"><div className="empty-icon"><MessageCircle size={28} /></div><h2>Nenhuma mensagem ainda</h2><p>A primeira mensagem enviada criará a conversa neste dispositivo.</p></div>}
-    {conversation.messages.map((message) => { if (!message.text && !message.attachment) message.text = messageFallback(message); return <div className={`message-row ${message.direction}`} key={message.id}>
-      <div className="bubble">
-        {message.attachment && <MessageAttachment attachment={message.attachment} channel={channel} />}
-        {(message.text || !message.attachment) && <p><LinkifiedText text={message.text || 'Mensagem sem conteúdo textual'} /></p>}
-        <span className="meta">{formatTime(message.timestamp)}</span>
-        {message.reaction && <span className="message-reaction" title="Reação à mensagem">{message.reaction}</span>}
-      </div>
-    </div> })}
+    {conversation.messages.map((message, index) => {
+      const currentDay = formatDateLabel(message.timestamp)
+      const previousDay = index > 0 ? formatDateLabel(conversation.messages[index - 1].timestamp) : ''
+      const messageText = message.text || (!message.attachment ? messageFallback(message) : '')
+
+      return <Fragment key={message.id}>
+        {currentDay !== previousDay && <div className="date-chip bitrix-date-chip">{currentDay}</div>}
+        <div className={`message-row ${message.direction}`}>
+          <div className="bubble">
+            {message.attachment && <MessageAttachment attachment={message.attachment} channel={channel} />}
+            {messageText && <p><LinkifiedText text={messageText} /></p>}
+            <span className="meta">{formatTime(message.timestamp)}</span>
+            {message.reaction && <span className="message-reaction" title="Reação à mensagem">{message.reaction}</span>}
+          </div>
+        </div>
+      </Fragment>
+    })}
   </div>
 }
 

@@ -130,6 +130,24 @@ Na API Oficial, o campo `janela_aberta` controla a caixa de resposta. Quando for
 
 > Atenção: variáveis `VITE_*` fazem parte do bundle entregue ao navegador. Para produção pública, não exponha a chave `wah_...`: encaminhe essas chamadas por um backend/BFF do Campuzz, que guarda o token no servidor. A configuração direta é apropriada apenas para uso interno controlado ou desenvolvimento.
 
+## Pendências para próximas versões
+
+### Atividade no Bitrix para novas respostas
+
+Quando o aluno responder uma conversa vinculada a um Deal, criar uma atividade pendente no Bitrix somente se nenhum usuário estiver visualizando aquela conversa naquele momento.
+
+Regras definidas:
+
+- usar a atividade universal `crm.activity.todo.add`;
+- vincular a atividade ao Deal correspondente;
+- informar que existe uma nova resposta aguardando atendimento;
+- não incluir o conteúdo da mensagem na atividade;
+- evitar atividades duplicadas enquanto já existir uma pendente para a conversa;
+- concluir ou remover o destaque quando um usuário abrir a conversa;
+- registrar a criação e a conclusão no painel interno de atividade, sem tokens, senhas ou conteúdo de mensagens.
+
+Essa funcionalidade está aprovada como próxima pendência, mas ainda não foi implementada.
+
 ## Build
 
 ```bash
