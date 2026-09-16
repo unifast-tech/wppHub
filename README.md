@@ -78,6 +78,8 @@ O contexto Bitrix identifica o negócio e o contato, mas leitura e envio das men
 
 O usuário pode digitar apenas DDD + telefone (por exemplo, `(15) 99719-0538`). O front remove a máscara e acrescenta automaticamente o DDI brasileiro `55` antes de consultar a API.
 
+Para celulares com DDD acima de 30, o front também remove o primeiro `9` depois do DDD antes da consulta e do envio. Isso preserva a identificação usada pelos dispositivos do WhatsApp Hub que registram esses contatos sem o nono dígito.
+
 Na aplicação normal não há seleção manual de API ou conta. Cada resultado é exibido como um fluxo separado, identificado pelo setor e pelo provedor. Falhas isoladas não impedem a exibição dos demais resultados, e a conversa com atividade mais recente é expandida primeiro.
 
 ## Caixa de conversas do Hub

@@ -101,7 +101,18 @@ export function cleanPhone(value) {
 
 export function normalizeBrazilianPhone(value) {
   const digits = cleanPhone(value)
-  if (digits.length === 10 || digits.length === 11) return `55${digits}`
+  const nationalNumber = digits.startsWith('55') && (digits.length === 12 || digits.length === 13)
+    ? digits.slice(2)
+    : digits
+
+  // Alguns dispositivos do WhatsApp Hub registram celulares de DDDs acima de
+  // 30 sem o nono dígito. Usamos esse identificador para localizar e manter a
+  // conversa no mesmo fluxo do dispositivo.
+  if (nationalNumber.length === 11 && Number(nationalNumber.slice(0, 2)) > 30 && nationalNumber[2] === '9') {
+    return `55${nationalNumber.slice(0, 2)}${nationalNumber.slice(3)}`
+  }
+
+  if (nationalNumber.length === 10 || nationalNumber.length === 11) return `55${nationalNumber}`
   return digits
 }
 
