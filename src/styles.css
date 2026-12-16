@@ -65,6 +65,16 @@ h1 { font: 800 clamp(28px, 4vw, 40px) 'Manrope', sans-serif; letter-spacing: -1.
 .admin-actions { display: flex; align-items: center; gap: 6px; }
 .admin-actions button { min-width: 28px; height: 28px; display: inline-grid; place-items: center; padding: 0 6px; border: 1px solid #ccd9d2; border-radius: 6px; color: #31674f; background: white; font-size: 9px; font-weight: 700; cursor: pointer; }
 .admin-actions button:hover { background: #edf8f1; }
+.admin-user-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-inline-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border: 1px solid #ccd9d2; border-radius: 7px; color: #31674f; background: white; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.admin-inline-button:hover { background: #edf8f1; }
+.admin-inline-button:disabled { opacity: .6; cursor: wait; }
+.admin-password-panel { display: grid; gap: 12px; margin-bottom: 16px; padding: 16px; border: 1px solid #cde8d8; border-radius: 12px; color: #176f49; background: #edf8f1; overflow-wrap: anywhere; }
+.admin-password-panel strong { font-size: 13px; }
+.admin-password-panel p { margin: 6px 0 0; color: #4f655a; font-size: 12px; }
+.admin-password-panel > span { font-size: 11px; }
+.admin-password-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-password-controls input { width: 190px; max-width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #ccd9d2; border-radius: 7px; color: #26332d; background: white; font-family: monospace; font-size: 14px; }
 .admin-reset-notice { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; padding: 10px 12px; border: 1px solid #cde8d8; border-radius: 9px; color: #176f49; background: #edf8f1; font-size: 11px; }
 .admin-reset-notice code { padding: 4px 6px; border-radius: 5px; color: #26332d; background: white; font-weight: 700; }
 .admin-reset-notice button { margin-left: auto; border: 0; color: #176f49; background: transparent; font-size: 10px; font-weight: 700; cursor: pointer; }
